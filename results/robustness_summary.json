@@ -1,13 +1,5 @@
 {
  "nominal": {
-  "clutter_g0": {
-   "n": 2,
-   "outcomes": {
-    "success": 2
-   },
-   "peak_gamma_max": 64.19078909019493,
-   "rate_violations": 0
-  },
   "escape_set": {
    "n": 36,
    "outcomes": {
@@ -20,105 +12,57 @@
   "monte_carlo": {
    "n": 100,
    "outcomes": {
-    "success": 96,
-    "collision": 3,
+    "success": 92,
+    "collision": 6,
+    "trapped": 2
+   },
+   "peak_gamma_max": 66.16870365803813,
+   "rate_violations": 0
+  }
+ },
+ "slew 0.75 rad/s": {
+  "escape_set": {
+   "n": 36,
+   "outcomes": {
+    "success": 23,
+    "collision": 13
+   },
+   "peak_gamma_max": 67.64472959257596,
+   "rate_violations": 0
+  },
+  "monte_carlo": {
+   "n": 100,
+   "outcomes": {
+    "success": 86,
+    "collision": 13,
     "trapped": 1
    },
-   "peak_gamma_max": 65.91517904212117,
-   "rate_violations": 0
-  },
-  "zigzag_g0": {
-   "n": 2,
-   "outcomes": {
-    "collision": 1,
-    "success": 1
-   },
-   "peak_gamma_max": 59.52702640731507,
+   "peak_gamma_max": 67.27776479665398,
    "rate_violations": 0
   }
  },
- "slew 0.5 rad/s": {
-  "clutter_g0": {
-   "n": 2,
-   "outcomes": {
-    "success": 2
-   },
-   "peak_gamma_max": 67.07645667795241,
-   "rate_violations": 0
-  },
+ "delay 1 step": {
   "escape_set": {
    "n": 36,
    "outcomes": {
-    "success": 14,
-    "collision": 22
+    "success": 23,
+    "collision": 13
    },
-   "peak_gamma_max": 68.92533237372871,
+   "peak_gamma_max": 68.85827340280227,
    "rate_violations": 0
   },
   "monte_carlo": {
    "n": 100,
    "outcomes": {
-    "collision": 27,
-    "success": 73
+    "success": 87,
+    "collision": 12,
+    "trapped": 1
    },
-   "peak_gamma_max": 64.57943592908504,
-   "rate_violations": 0
-  },
-  "zigzag_g0": {
-   "n": 2,
-   "outcomes": {
-    "collision": 2
-   },
-   "peak_gamma_max": 63.17689712590392,
-   "rate_violations": 0
-  }
- },
- "delay 2 steps": {
-  "clutter_g0": {
-   "n": 2,
-   "outcomes": {
-    "success": 2
-   },
-   "peak_gamma_max": 69.40788898893042,
-   "rate_violations": 0
-  },
-  "escape_set": {
-   "n": 36,
-   "outcomes": {
-    "success": 18,
-    "collision": 13,
-    "jackknife": 5
-   },
-   "peak_gamma_max": 70.59567771341008,
-   "rate_violations": 0
-  },
-  "monte_carlo": {
-   "n": 100,
-   "outcomes": {
-    "collision": 23,
-    "success": 77
-   },
-   "peak_gamma_max": 67.55697786500038,
-   "rate_violations": 0
-  },
-  "zigzag_g0": {
-   "n": 2,
-   "outcomes": {
-    "collision": 2
-   },
-   "peak_gamma_max": 65.03103627815676,
+   "peak_gamma_max": 68.6324555844818,
    "rate_violations": 0
   }
  },
  "noise 0.05 m": {
-  "clutter_g0": {
-   "n": 2,
-   "outcomes": {
-    "success": 2
-   },
-   "peak_gamma_max": 64.20933757129119,
-   "rate_violations": 0
-  },
   "escape_set": {
    "n": 36,
    "outcomes": {
@@ -131,32 +75,15 @@
   "monte_carlo": {
    "n": 100,
    "outcomes": {
-    "success": 95,
-    "collision": 4,
-    "trapped": 1
+    "success": 90,
+    "collision": 6,
+    "trapped": 4
    },
-   "peak_gamma_max": 64.83209947997148,
-   "rate_violations": 0
-  },
-  "zigzag_g0": {
-   "n": 2,
-   "outcomes": {
-    "collision": 1,
-    "success": 1
-   },
-   "peak_gamma_max": 59.52702640731507,
+   "peak_gamma_max": 66.68702946183771,
    "rate_violations": 0
   }
  },
  "noise 0.10 m": {
-  "clutter_g0": {
-   "n": 2,
-   "outcomes": {
-    "success": 2
-   },
-   "peak_gamma_max": 64.22757459217631,
-   "rate_violations": 0
-  },
   "escape_set": {
    "n": 36,
    "outcomes": {
@@ -169,56 +96,11 @@
   "monte_carlo": {
    "n": 100,
    "outcomes": {
-    "success": 94,
-    "collision": 6
+    "success": 88,
+    "collision": 9,
+    "trapped": 3
    },
-   "peak_gamma_max": 63.35972674864928,
-   "rate_violations": 0
-  },
-  "zigzag_g0": {
-   "n": 2,
-   "outcomes": {
-    "collision": 1,
-    "success": 1
-   },
-   "peak_gamma_max": 59.52702640731507,
-   "rate_violations": 0
-  }
- },
- "v 1.5 m/s": {
-  "clutter_g0": {
-   "n": 2,
-   "outcomes": {
-    "collision": 1,
-    "success": 1
-   },
-   "peak_gamma_max": 67.91989898993594,
-   "rate_violations": 0
-  },
-  "escape_set": {
-   "n": 36,
-   "outcomes": {
-    "success": 23,
-    "collision": 13
-   },
-   "peak_gamma_max": 68.80799850158866,
-   "rate_violations": 0
-  },
-  "monte_carlo": {
-   "n": 100,
-   "outcomes": {
-    "collision": 22,
-    "success": 78
-   },
-   "peak_gamma_max": 68.5137383839141,
-   "rate_violations": 0
-  },
-  "zigzag_g0": {
-   "n": 2,
-   "outcomes": {
-    "collision": 2
-   },
-   "peak_gamma_max": 61.529413904813694,
+   "peak_gamma_max": 65.30922641074142,
    "rate_violations": 0
   }
  }

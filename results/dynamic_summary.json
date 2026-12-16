@@ -59,6 +59,66 @@
    "n": 36
   }
  },
+ "CBF-QP": {
+  "0.4": {
+   "success": 9,
+   "n": 9,
+   "min_clearance": 0.3085951418640305,
+   "peak_gamma_max": 56.05727412570863
+  },
+  "0.8": {
+   "success": 0,
+   "n": 9,
+   "min_clearance": 0.0,
+   "peak_gamma_max": 55.28533658756957
+  },
+  "1.2": {
+   "success": 3,
+   "n": 9,
+   "min_clearance": 0.0,
+   "peak_gamma_max": 58.69931198398241
+  },
+  "1.6": {
+   "success": 2,
+   "n": 9,
+   "min_clearance": 0.0,
+   "peak_gamma_max": 55.969702866604635
+  },
+  "all": {
+   "success": 14,
+   "n": 36
+  }
+ },
+ "Art-DWA": {
+  "0.4": {
+   "success": 0,
+   "n": 9,
+   "min_clearance": 0.0,
+   "peak_gamma_max": 13.056508393948398
+  },
+  "0.8": {
+   "success": 0,
+   "n": 9,
+   "min_clearance": 0.0,
+   "peak_gamma_max": 23.211635307148438
+  },
+  "1.2": {
+   "success": 0,
+   "n": 9,
+   "min_clearance": 0.0,
+   "peak_gamma_max": 10.62809034038938
+  },
+  "1.6": {
+   "success": 0,
+   "n": 9,
+   "min_clearance": 0.0,
+   "peak_gamma_max": 8.279570544799117
+  },
+  "all": {
+   "success": 0,
+   "n": 36
+  }
+ },
  "SCPF": {
   "0.4": {
    "success": 9,

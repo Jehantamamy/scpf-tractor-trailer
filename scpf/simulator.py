@@ -33,10 +33,10 @@ def run_episode(planner_cls, obstacles, start, goal, p=None, theta0=None,
                 record=True, timing=False):
     """Simulate one episode.
 
-    start   : (x, y) of the tractor rear axle
-    theta0  : initial tractor heading (defaults to the start-goal bearing)
-    gamma0  : initial articulation angle [rad]
-    delta0  : initial actuator state [rad]
+    start       : (x, y) of the tractor rear axle
+    theta0      : initial tractor heading (defaults to the start-goal bearing)
+    gamma0      : initial articulation angle [rad]
+    delta0      : initial actuator state [rad]
     steer_delay : number of control periods of pure transport delay on the command
     noise_std   : standard deviation of Gaussian noise on (x, y) [m] and angles [rad/10]
     """
@@ -51,7 +51,8 @@ def run_episode(planner_cls, obstacles, start, goal, p=None, theta0=None,
     planner = planner_cls(p, goal)
     planner.reset()
     is_scpf = planner.name == "SCPF"
-    act = ActuatorPipeline(p.delta_max, p.delta_rate_max, p.alpha_steer, p.dt, delta0)
+    act = ActuatorPipeline(p.delta_max, p.delta_rate_max, p.alpha_steer, p.dt, delta0,
+                           rate_ref_applied=p.rate_ref_applied)
     delay_buf = [delta0] * steer_delay
 
     log = {k: [] for k in ("x", "y", "theta", "theta_t", "gamma", "delta", "delta_raw",

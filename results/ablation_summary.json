@@ -16,33 +16,41 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 96,
+   "success": 92,
    "ci95": [
-    0.9016292850152788,
-    0.9843366961172447
+    0.8500189223072278,
+    0.9589065387268155
    ],
    "outcomes": {
-    "success": 96,
-    "collision": 3,
-    "trapped": 1
+    "success": 92,
+    "collision": 6,
+    "trapped": 2
    },
-   "peak_gamma_max": 65.91517904212117,
-   "governor_episodes": 1
+   "peak_gamma_max": 66.16870365803813,
+   "governor_episodes": 5
   },
   "canonical": {
    "baseline": {
     "outcome": "success",
     "path_length": 17.299432690860833,
     "peak_gamma_deg": 39.83059985225911,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.774615679665199,
     "min_clearance": 1.5569286087159704,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.29943953407214,
+    "peak_gamma_deg": 40.11991434760263,
+    "chatter_deg": 0.770841522668134,
+    "min_clearance": 1.5422131464479534,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "success",
     "path_length": 26.698934381539758,
     "peak_gamma_deg": 48.225135729508104,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.817750098215138,
     "min_clearance": 1.257371322324592,
     "governor_steps": 0
    },
@@ -50,7 +58,7 @@
     "outcome": "success",
     "path_length": 14.498782337365668,
     "peak_gamma_deg": 51.17261744977864,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.9058332770873212,
     "min_clearance": 1.354731481963,
     "governor_steps": 0
    },
@@ -58,7 +66,7 @@
     "outcome": "success",
     "path_length": 38.39529360667019,
     "peak_gamma_deg": 65.53026720999699,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.7581455286840633,
     "min_clearance": 0.5762767171030522,
     "governor_steps": 34
    },
@@ -66,17 +74,17 @@
     "outcome": "success",
     "path_length": 34.79807096038572,
     "peak_gamma_deg": 56.27373551751212,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.112401946832536,
     "min_clearance": 0.5189096024476694,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "success",
-    "path_length": 26.097909133593056,
-    "peak_gamma_deg": 62.55386997404053,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.5057318413180907,
-    "governor_steps": 5
+    "path_length": 15.5992397302598,
+    "peak_gamma_deg": 34.158744599650696,
+    "chatter_deg": 1.9924152795469086,
+    "min_clearance": 0.6156426251368107,
+    "governor_steps": 0
    }
   }
  },
@@ -98,17 +106,17 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 96,
+   "success": 91,
    "ci95": [
-    0.9016292850152788,
-    0.9843366961172447
+    0.8377378707781101,
+    0.9519274602313131
    ],
    "outcomes": {
-    "success": 96,
-    "collision": 3,
-    "jackknife": 1
+    "success": 91,
+    "collision": 6,
+    "jackknife": 3
    },
-   "peak_gamma_max": 70.56721668192328,
+   "peak_gamma_max": 70.81755142619507,
    "governor_episodes": 0
   },
   "canonical": {
@@ -116,15 +124,23 @@
     "outcome": "success",
     "path_length": 17.299432690860833,
     "peak_gamma_deg": 39.83059985225911,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.774615679665199,
     "min_clearance": 1.5569286087159704,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.29943953407214,
+    "peak_gamma_deg": 40.11991434760263,
+    "chatter_deg": 0.770841522668134,
+    "min_clearance": 1.5422131464479534,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "success",
     "path_length": 26.698934381539758,
     "peak_gamma_deg": 48.225135729508104,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.817750098215138,
     "min_clearance": 1.257371322324592,
     "governor_steps": 0
    },
@@ -132,7 +148,7 @@
     "outcome": "success",
     "path_length": 14.498782337365668,
     "peak_gamma_deg": 51.17261744977864,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.9058332770873212,
     "min_clearance": 1.354731481963,
     "governor_steps": 0
    },
@@ -140,7 +156,7 @@
     "outcome": "jackknife",
     "path_length": 2.1989939685493773,
     "peak_gamma_deg": 70.1882772315438,
-    "chatter_deg": 0.0,
+    "chatter_deg": 2.0070111198869065,
     "min_clearance": 1.7230015851436882,
     "governor_steps": 0
    },
@@ -148,16 +164,16 @@
     "outcome": "success",
     "path_length": 34.79807096038572,
     "peak_gamma_deg": 56.27373551751212,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.112401946832536,
     "min_clearance": 0.5189096024476694,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "success",
-    "path_length": 26.097908191608635,
-    "peak_gamma_deg": 62.55386997404053,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.5057318413180907,
+    "path_length": 15.5992397302598,
+    "peak_gamma_deg": 34.158744599650696,
+    "chatter_deg": 1.9924152795469086,
+    "min_clearance": 0.6156426251368107,
     "governor_steps": 0
    }
   }
@@ -178,32 +194,40 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 75,
+   "success": 54,
    "ci95": [
-    0.6569553637346054,
-    0.8245478868808965
+    0.4426486024827802,
+    0.6343919176157
    ],
    "outcomes": {
-    "collision": 25,
-    "success": 75
+    "collision": 46,
+    "success": 54
    },
-   "peak_gamma_max": 64.46624883703724,
-   "governor_episodes": 1
+   "peak_gamma_max": 55.2324031297543,
+   "governor_episodes": 0
   },
   "canonical": {
    "baseline": {
     "outcome": "success",
     "path_length": 17.299432690860833,
     "peak_gamma_deg": 39.83059985225911,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.774615679665199,
     "min_clearance": 1.5569286087159704,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.29943953407214,
+    "peak_gamma_deg": 40.11991434760263,
+    "chatter_deg": 0.770841522668134,
+    "min_clearance": 1.5422131464479534,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "collision",
     "path_length": 13.59792742976577,
     "peak_gamma_deg": 47.397387732798784,
-    "chatter_deg": 0.0,
+    "chatter_deg": 3.2838003179195416,
     "min_clearance": 0.0,
     "governor_steps": 0
    },
@@ -211,7 +235,7 @@
     "outcome": "timeout",
     "path_length": 149.99273891344586,
     "peak_gamma_deg": 43.217397315282504,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.2513194137687,
     "min_clearance": 0.819304137428058,
     "governor_steps": 0
    },
@@ -219,7 +243,7 @@
     "outcome": "collision",
     "path_length": 4.5990101571523425,
     "peak_gamma_deg": 46.398749332320996,
-    "chatter_deg": 0.0,
+    "chatter_deg": 3.7258223104693236,
     "min_clearance": 0.0,
     "governor_steps": 0
    },
@@ -227,15 +251,15 @@
     "outcome": "success",
     "path_length": 35.49810457711638,
     "peak_gamma_deg": 54.62630284219647,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.153646214768369,
     "min_clearance": 0.6226351133283785,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "collision",
-    "path_length": 9.098205331632673,
-    "peak_gamma_deg": 51.07512120353866,
-    "chatter_deg": 0.0,
+    "path_length": 7.5995611383905475,
+    "peak_gamma_deg": 35.0000495475987,
+    "chatter_deg": 1.9276880024654297,
     "min_clearance": 0.0,
     "governor_steps": 0
    }
@@ -258,16 +282,16 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 80,
+   "success": 71,
    "ci95": [
-    0.7111708336357507,
-    0.8666330671028517
+    0.6146110874554646,
+    0.7898516430615571
    ],
    "outcomes": {
-    "collision": 20,
-    "success": 80
+    "success": 71,
+    "collision": 29
    },
-   "peak_gamma_max": 64.46624883703724,
+   "peak_gamma_max": 66.37077901046128,
    "governor_episodes": 1
   },
   "canonical": {
@@ -275,15 +299,23 @@
     "outcome": "success",
     "path_length": 17.299432690860833,
     "peak_gamma_deg": 39.83059985225911,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.774615679665199,
     "min_clearance": 1.5569286087159704,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.29943953407214,
+    "peak_gamma_deg": 40.11991434760263,
+    "chatter_deg": 0.770841522668134,
+    "min_clearance": 1.5422131464479534,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "success",
     "path_length": 26.698934381539758,
     "peak_gamma_deg": 48.225135729508104,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.817750098215138,
     "min_clearance": 1.257371322324592,
     "governor_steps": 0
    },
@@ -291,7 +323,7 @@
     "outcome": "success",
     "path_length": 14.498782337365668,
     "peak_gamma_deg": 51.17261744977864,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.9058332770873212,
     "min_clearance": 1.354731481963,
     "governor_steps": 0
    },
@@ -299,7 +331,7 @@
     "outcome": "success",
     "path_length": 38.39529360667019,
     "peak_gamma_deg": 65.53026720999699,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.7581455286840633,
     "min_clearance": 0.5762767171030522,
     "governor_steps": 34
    },
@@ -307,15 +339,15 @@
     "outcome": "success",
     "path_length": 34.79807096038572,
     "peak_gamma_deg": 56.27373551751212,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.112401946832536,
     "min_clearance": 0.5189096024476694,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "collision",
-    "path_length": 9.098205331632673,
-    "peak_gamma_deg": 51.07512120353866,
-    "chatter_deg": 0.0,
+    "path_length": 7.099924566024403,
+    "peak_gamma_deg": 12.57806174916263,
+    "chatter_deg": 1.8135650182352652,
     "min_clearance": 0.0,
     "governor_steps": 0
    }
@@ -345,10 +377,9 @@
    ],
    "outcomes": {
     "success": 96,
-    "collision": 3,
-    "trapped": 1
+    "collision": 4
    },
-   "peak_gamma_max": 65.58210250205593,
+   "peak_gamma_max": 65.79146612423611,
    "governor_episodes": 2
   },
   "canonical": {
@@ -356,15 +387,23 @@
     "outcome": "success",
     "path_length": 16.999552133601025,
     "peak_gamma_deg": 34.406362732086045,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.7242082915742367,
     "min_clearance": 1.409644113756912,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.0995384110345,
+    "peak_gamma_deg": 35.45833081163796,
+    "chatter_deg": 0.7506362620268494,
+    "min_clearance": 1.409280018796785,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "success",
     "path_length": 26.298969194685675,
     "peak_gamma_deg": 46.1436673671714,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.7900205048286219,
     "min_clearance": 0.9885042092606472,
     "governor_steps": 0
    },
@@ -372,7 +411,7 @@
     "outcome": "success",
     "path_length": 14.498953015179543,
     "peak_gamma_deg": 42.4656903661272,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.600395016434943,
     "min_clearance": 1.0009125504576446,
     "governor_steps": 0
    },
@@ -380,7 +419,7 @@
     "outcome": "success",
     "path_length": 38.3951133551226,
     "peak_gamma_deg": 65.53026720999699,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.8619541135617312,
     "min_clearance": 0.4438939306222007,
     "governor_steps": 35
    },
@@ -388,17 +427,17 @@
     "outcome": "success",
     "path_length": 34.29817020103442,
     "peak_gamma_deg": 56.54898569639886,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.0455084323312662,
     "min_clearance": 0.43506137217543284,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "success",
-    "path_length": 25.098108128442725,
-    "peak_gamma_deg": 61.50805154058829,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.5047131441044179,
-    "governor_steps": 4
+    "path_length": 15.199477101572526,
+    "peak_gamma_deg": 28.65135140095039,
+    "chatter_deg": 1.2584746823397213,
+    "min_clearance": 0.6273185758614287,
+    "governor_steps": 0
    }
   }
  },
@@ -420,25 +459,34 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 67,
+   "success": 74,
    "ci95": [
-    0.5730534371634074,
-    0.754368773255134
+    0.6462901047218015,
+    0.8159530158690804
    ],
    "outcomes": {
-    "success": 67,
-    "collision": 31,
-    "trapped": 2
+    "collision": 24,
+    "success": 74,
+    "timeout": 1,
+    "trapped": 1
    },
-   "peak_gamma_max": 66.292426649441,
-   "governor_episodes": 3
+   "peak_gamma_max": 66.25462928778458,
+   "governor_episodes": 9
   },
   "canonical": {
    "baseline": {
     "outcome": "collision",
     "path_length": 4.599944088201325,
     "peak_gamma_deg": 8.37915714151714,
-    "chatter_deg": 0.0,
+    "chatter_deg": 2.3396132131013276,
+    "min_clearance": 0.0,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "collision",
+    "path_length": 4.599931540496876,
+    "peak_gamma_deg": 6.5424781782058705,
+    "chatter_deg": 2.412741165474794,
     "min_clearance": 0.0,
     "governor_steps": 0
    },
@@ -446,7 +494,7 @@
     "outcome": "collision",
     "path_length": 5.799070764382489,
     "peak_gamma_deg": 54.107531003111625,
-    "chatter_deg": 0.0,
+    "chatter_deg": 2.792772360950706,
     "min_clearance": 0.0,
     "governor_steps": 0
    },
@@ -454,7 +502,7 @@
     "outcome": "success",
     "path_length": 14.498754247297638,
     "peak_gamma_deg": 54.10032819379712,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.717646757475255,
     "min_clearance": 1.311700205502472,
     "governor_steps": 0
    },
@@ -462,7 +510,7 @@
     "outcome": "timeout",
     "path_length": 149.9662229915971,
     "peak_gamma_deg": 65.53026720999699,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.2628448790101872,
     "min_clearance": 0.5255149906704134,
     "governor_steps": 1284
    },
@@ -470,17 +518,17 @@
     "outcome": "collision",
     "path_length": 14.499010052874103,
     "peak_gamma_deg": 40.124782164629735,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.6161426594596804,
     "min_clearance": 0.0,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "success",
-    "path_length": 47.9925652108097,
-    "peak_gamma_deg": 65.92503202423555,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.5198594196988389,
-    "governor_steps": 129
+    "path_length": 15.599214084981956,
+    "peak_gamma_deg": 34.158744599650696,
+    "chatter_deg": 2.0388066725836587,
+    "min_clearance": 0.5896917662022927,
+    "governor_steps": 0
    }
   }
  },
@@ -501,33 +549,41 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 96,
+   "success": 94,
    "ci95": [
-    0.9016292850152788,
-    0.9843366961172447
+    0.8752318448839114,
+    0.9722138761993719
    ],
    "outcomes": {
-    "success": 96,
-    "collision": 3,
+    "success": 94,
+    "collision": 5,
     "trapped": 1
    },
-   "peak_gamma_max": 65.46926712923756,
-   "governor_episodes": 1
+   "peak_gamma_max": 65.01059102914817,
+   "governor_episodes": 6
   },
   "canonical": {
    "baseline": {
     "outcome": "success",
     "path_length": 17.299432677831735,
     "peak_gamma_deg": 39.83059985225911,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.7747768419084009,
     "min_clearance": 1.5569286087159704,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.29943951783429,
+    "peak_gamma_deg": 40.11991434760263,
+    "chatter_deg": 0.7710671494101401,
+    "min_clearance": 1.5422131464479534,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "success",
     "path_length": 26.59890158120418,
     "peak_gamma_deg": 48.225135729508104,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.8439855535604011,
     "min_clearance": 1.2554457277273983,
     "governor_steps": 0
    },
@@ -535,7 +591,7 @@
     "outcome": "success",
     "path_length": 14.498773310327119,
     "peak_gamma_deg": 51.586830737127826,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.9547724385165541,
     "min_clearance": 1.3624315446116504,
     "governor_steps": 0
    },
@@ -543,7 +599,7 @@
     "outcome": "success",
     "path_length": 37.09589890403168,
     "peak_gamma_deg": 66.18079802526938,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.6351462224151727,
     "min_clearance": 0.5950901606724727,
     "governor_steps": 29
    },
@@ -551,16 +607,16 @@
     "outcome": "success",
     "path_length": 34.398043076856816,
     "peak_gamma_deg": 55.83462068325402,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.0606747376456016,
     "min_clearance": 0.5142496774942735,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "success",
-    "path_length": 25.898144798738397,
-    "peak_gamma_deg": 58.022081737200146,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.49815288722472734,
+    "path_length": 15.799193114592125,
+    "peak_gamma_deg": 33.4578325372717,
+    "chatter_deg": 2.020472763235811,
+    "min_clearance": 0.5068404653242194,
     "governor_steps": 0
    }
   }
@@ -582,33 +638,41 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 96,
+   "success": 92,
    "ci95": [
-    0.9016292850152788,
-    0.9843366961172447
+    0.8500189223072278,
+    0.9589065387268155
    ],
    "outcomes": {
-    "success": 96,
-    "collision": 3,
-    "trapped": 1
+    "success": 92,
+    "collision": 6,
+    "trapped": 2
    },
-   "peak_gamma_max": 65.91517904212117,
-   "governor_episodes": 1
+   "peak_gamma_max": 66.16870365803813,
+   "governor_episodes": 5
   },
   "canonical": {
    "baseline": {
     "outcome": "success",
     "path_length": 17.299432690860833,
     "peak_gamma_deg": 39.83059985225911,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.774615679665199,
     "min_clearance": 1.5569286087159704,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.29943953407214,
+    "peak_gamma_deg": 40.11991434760263,
+    "chatter_deg": 0.770841522668134,
+    "min_clearance": 1.5422131464479534,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "success",
     "path_length": 26.698934381539758,
     "peak_gamma_deg": 48.225135729508104,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.817750098215138,
     "min_clearance": 1.257371322324592,
     "governor_steps": 0
    },
@@ -616,7 +680,7 @@
     "outcome": "success",
     "path_length": 14.498782336707434,
     "peak_gamma_deg": 51.17261744977864,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.904732852492158,
     "min_clearance": 1.354731481963,
     "governor_steps": 0
    },
@@ -624,7 +688,7 @@
     "outcome": "success",
     "path_length": 38.39529360667019,
     "peak_gamma_deg": 65.53026720999699,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.7581455286840633,
     "min_clearance": 0.5762767171030522,
     "governor_steps": 34
    },
@@ -632,17 +696,17 @@
     "outcome": "success",
     "path_length": 34.7980709756085,
     "peak_gamma_deg": 56.27373551751212,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.112146822206005,
     "min_clearance": 0.5189096024476694,
     "governor_steps": 0
    },
    "clutter": {
-    "outcome": "success",
-    "path_length": 26.497973519604084,
-    "peak_gamma_deg": 62.55386997404053,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.5057318413180907,
-    "governor_steps": 5
+    "outcome": "trapped",
+    "path_length": 34.696806734932466,
+    "peak_gamma_deg": 65.16211106983968,
+    "chatter_deg": 2.2072405031693343,
+    "min_clearance": 0.6156426251368107,
+    "governor_steps": 18
    }
   }
  },
@@ -663,17 +727,17 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 96,
+   "success": 93,
    "ci95": [
-    0.9016292850152788,
-    0.9843366961172447
+    0.8625048519384759,
+    0.9656807391201874
    ],
    "outcomes": {
-    "success": 96,
-    "collision": 3,
-    "jackknife": 1
+    "success": 93,
+    "collision": 5,
+    "jackknife": 2
    },
-   "peak_gamma_max": 70.10793225065191,
+   "peak_gamma_max": 71.67633141961734,
    "governor_episodes": 0
   },
   "canonical": {
@@ -681,15 +745,23 @@
     "outcome": "success",
     "path_length": 17.299432677831735,
     "peak_gamma_deg": 39.83059985225911,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.7747768419084009,
     "min_clearance": 1.5569286087159704,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "success",
+    "path_length": 17.29943951783429,
+    "peak_gamma_deg": 40.11991434760263,
+    "chatter_deg": 0.7710671494101401,
+    "min_clearance": 1.5422131464479534,
     "governor_steps": 0
    },
    "cshape_trap": {
     "outcome": "success",
     "path_length": 26.59890158120418,
     "peak_gamma_deg": 48.225135729508104,
-    "chatter_deg": 0.0,
+    "chatter_deg": 0.8439855535604011,
     "min_clearance": 1.2554457277273983,
     "governor_steps": 0
    },
@@ -697,7 +769,7 @@
     "outcome": "success",
     "path_length": 14.498773310327119,
     "peak_gamma_deg": 51.586830737127826,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.9547724385165541,
     "min_clearance": 1.3624315446116504,
     "governor_steps": 0
    },
@@ -705,7 +777,7 @@
     "outcome": "jackknife",
     "path_length": 2.1989938610316946,
     "peak_gamma_deg": 70.19363617712008,
-    "chatter_deg": 0.0,
+    "chatter_deg": 2.006423248401172,
     "min_clearance": 1.7230401010885927,
     "governor_steps": 0
    },
@@ -713,16 +785,16 @@
     "outcome": "success",
     "path_length": 34.398043076856816,
     "peak_gamma_deg": 55.83462068325402,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.0606747376456016,
     "min_clearance": 0.5142496774942735,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "success",
-    "path_length": 25.898144798738397,
-    "peak_gamma_deg": 58.022081737200146,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.49815288722472734,
+    "path_length": 15.799193114592125,
+    "peak_gamma_deg": 33.4578325372717,
+    "chatter_deg": 2.020472763235811,
+    "min_clearance": 0.5068404653242194,
     "governor_steps": 0
    }
   }
@@ -745,25 +817,34 @@
   },
   "monte_carlo": {
    "n": 100,
-   "success": 68,
+   "success": 74,
    "ci95": [
-    0.583373813107172,
-    0.7633085273359894
+    0.6462901047218015,
+    0.8159530158690804
    ],
    "outcomes": {
-    "success": 68,
-    "collision": 31,
-    "trapped": 1
+    "collision": 23,
+    "success": 74,
+    "timeout": 1,
+    "trapped": 2
    },
-   "peak_gamma_max": 65.6064915965629,
-   "governor_episodes": 1
+   "peak_gamma_max": 66.35486957543942,
+   "governor_episodes": 7
   },
   "canonical": {
    "baseline": {
     "outcome": "collision",
     "path_length": 4.5999761226874165,
     "peak_gamma_deg": 3.5340958693133206,
-    "chatter_deg": 0.0,
+    "chatter_deg": 2.147264746156478,
+    "min_clearance": 0.0,
+    "governor_steps": 0
+   },
+   "baseline_offset": {
+    "outcome": "collision",
+    "path_length": 4.599918607582797,
+    "peak_gamma_deg": 10.479688607037204,
+    "chatter_deg": 2.5259818650488652,
     "min_clearance": 0.0,
     "governor_steps": 0
    },
@@ -771,7 +852,7 @@
     "outcome": "collision",
     "path_length": 13.697310677924419,
     "peak_gamma_deg": 64.10236508707345,
-    "chatter_deg": 0.0,
+    "chatter_deg": 2.4623549758065177,
     "min_clearance": 0.0,
     "governor_steps": 52
    },
@@ -779,7 +860,7 @@
     "outcome": "success",
     "path_length": 14.498923007083244,
     "peak_gamma_deg": 45.774533229824044,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.5211907102053785,
     "min_clearance": 1.1748684117882948,
     "governor_steps": 0
    },
@@ -787,7 +868,7 @@
     "outcome": "timeout",
     "path_length": 149.9662387746065,
     "peak_gamma_deg": 66.08824027614097,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.203361731206894,
     "min_clearance": 0.5301804405494797,
     "governor_steps": 1298
    },
@@ -795,16 +876,16 @@
     "outcome": "collision",
     "path_length": 14.199109059150112,
     "peak_gamma_deg": 38.906246738623686,
-    "chatter_deg": 0.0,
+    "chatter_deg": 1.4533091651332541,
     "min_clearance": 0.0,
     "governor_steps": 0
    },
    "clutter": {
     "outcome": "success",
-    "path_length": 29.397144453880127,
-    "peak_gamma_deg": 59.30466668267004,
-    "chatter_deg": 0.0,
-    "min_clearance": 0.4470972190113808,
+    "path_length": 15.19946776641838,
+    "peak_gamma_deg": 28.65135140095039,
+    "chatter_deg": 1.3339975900431025,
+    "min_clearance": 0.5790093859397887,
     "governor_steps": 0
    }
   }

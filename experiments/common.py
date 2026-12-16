@@ -12,7 +12,7 @@ RESULTS = os.path.join(ROOT, "results")
 os.makedirs(RESULTS, exist_ok=True)
 
 from scpf import Params, PLANNERS, run_episode  # noqa: E402
-from scpf.scenarios import scenario, monte_carlo_scene  # noqa: E402
+from scpf.scenarios import scenario, monte_carlo_scene, monte_carlo_scene_v1  # noqa: E402
 
 SUMMARY_KEYS = ["outcome", "steps", "time_s", "path_length", "peak_gamma_deg", "min_clearance",
                 "chatter_deg", "governor_steps", "max_rate", "rate_violations"]
@@ -24,6 +24,8 @@ def run_case(case):
     p = Params(**case.get("overrides", {}))
     if case["scene"] == "mc":
         sc = monte_carlo_scene(case["seed"])
+    elif case["scene"] == "mc_v1":
+        sc = monte_carlo_scene_v1(case["seed"])
     elif case["scene"] == "dynamic":
         from scpf.scenarios import dynamic_scenario
         sc = dynamic_scenario(**case["dyn"])
@@ -52,9 +54,9 @@ def run_case(case):
 
 
 def run_all(cases, processes=None):
-    processes = processes or max(1, (os.cpu_count() or 2) - 1)
+    processes = processes or min(4, max(1, (os.cpu_count() or 2) // 2))
     with Pool(processes) as pool:
-        return pool.map(run_case, cases, chunksize=1)
+        return pool.map(run_case, cases, chunksize=4)
 
 
 def save_csv(rows, name):
@@ -75,7 +77,7 @@ def save_csv(rows, name):
 def save_json(obj, name):
     path = os.path.join(RESULTS, name)
     with open(path, "w") as f:
-        json.dump(obj, f, indent=1, default=_default)
+        json.dump(obj, indent=1, fp=f, default=_default)
     return path
 
 

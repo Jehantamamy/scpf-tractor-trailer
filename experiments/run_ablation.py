@@ -24,7 +24,7 @@ if __name__ == "__main__":
     cases = []
     for name, ov in CONFIGS.items():
         for s in SCENES:
-            cases.append(dict(planner="SCPF", scene=s, overrides=ov, config=name, suite="canonical"))
+            cases.append(dict(planner="SCPF", scene=s, overrides=ov, config=name, suite="canonical", record=True))
         for (x, y, th) in escape_starts():
             cases.append(dict(planner="SCPF", scene="cshape_escape", start=(x, y), theta0=th,
                               overrides=ov, config=name, suite="escape_set"))

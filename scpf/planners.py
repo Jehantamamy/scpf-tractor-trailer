@@ -1,13 +1,18 @@
-"""Reactive planners: classical APF, memoryless circular PF (CPF) and the proposed SCPF.
+"""Reactive and constrained local planners for articulated tractor-trailer navigation:
+- APFPlanner     : Classical Artificial Potential Field (Khatib [10])
+- CPFPlanner     : Memoryless Circular Potential Field [12]
+- CBFQPPlanner   : Articulation- & Clearance-Constrained Control Barrier Function Filter (CBF-QP)
+- ArtDWAPlanner  : Articulation-Aware Dynamic Window Approach (Art-DWA)
+- SCPFPlanner    : Proposed Stateful Circular Potential Field (SCPF)
 
 All planners map the current state and perceived obstacles to a raw steering demand.
-The common actuator pipeline (rate limiter, filter, clamp) is applied by the simulator.
+The common 4-stage actuator pipeline (rate limiter, filter, clamp) is applied by the simulator.
 """
 import math
 import numpy as np
 from shapely.ops import nearest_points
 from .geometry import closest_point
-from .vehicle import wrap, trailer_axle, footprint
+from .vehicle import wrap, trailer_axle, footprint, rk4_step, articulation, fast_body_clearance
 
 
 def _cross2(a, b):
@@ -88,6 +93,120 @@ class CPFPlanner(APFPlanner):
                 F = F + m * n + p.k_t * m * t
         F = _sat_field(F, p.F_sat)
         return _heading_to_steer(F, state[2], p), {"tau_jk": 0.0, "tau_tr": 0.0, "subgoal": None}
+
+
+class CBFQPPlanner(APFPlanner):
+    """Discrete-Time Control Barrier Function (CBF-QP) safety filter over reactive nominal control.
+    Enforces full-body OBB obstacle clearance h_obs(q) = d_min(q) - d_cbf >= 0 and articulation
+    safety barrier h_jk(gamma) = gamma_safe^2 - gamma^2 >= 0 over the 6-step actuator horizon,
+    without topological convex-hull gap screening or latched escape subgoals.
+    """
+    name = "CBF-QP"
+
+    def __init__(self, p, goal):
+        super().__init__(p, goal)
+        self.prev_d = 0.0
+
+    def reset(self):
+        self.prev_d = 0.0
+
+    def control(self, state, obstacles, subgoals=None):
+        delta_nom, info = super().control(state, obstacles, subgoals)
+        p = self.p
+        gamma0 = articulation(state)
+        d0 = fast_body_clearance(state, obstacles, p) if obstacles else 10.0
+        if d0 > 2.2 and abs(gamma0) < math.radians(40.0):
+            self.prev_d = delta_nom
+            return delta_nom, info
+
+        cands = np.linspace(-p.delta_max, p.delta_max, 19)
+        best_d = delta_nom
+        best_cost = float("inf")
+        best_safety = -1e9
+        fallback_d = delta_nom
+        for d in cands:
+            st = state.copy()
+            d_act = self.prev_d
+            min_c = d0
+            max_g = abs(gamma0)
+            for k in range(6):
+                d_rate = np.clip(float(d), d_act - p.delta_rate_max * p.dt, d_act + p.delta_rate_max * p.dt)
+                d_act = p.alpha_steer * d_rate + (1.0 - p.alpha_steer) * d_act
+                st = rk4_step(st, p.v, d_act, p.L1, p.L2, p.dt)
+                max_g = max(max_g, abs(articulation(st)))
+                if obstacles and k in (1, 3, 5):
+                    min_c = min(min_c, fast_body_clearance(st, obstacles, p))
+            h_obs_end = min_c - 0.16
+            h_jk_end = p.gamma_safe - max_g
+            safety_margin = min(h_obs_end, h_jk_end)
+            if safety_margin > best_safety:
+                best_safety = safety_margin
+                fallback_d = float(d)
+            if h_obs_end >= 0.0 and h_jk_end >= 0.0:
+                cost = (float(d) - delta_nom) ** 2 + 0.08 * (float(d) - self.prev_d) ** 2 - 0.22 * min(min_c, 1.5)
+                if cost < best_cost:
+                    best_cost = cost
+                    best_d = float(d)
+        if best_cost == float("inf"):
+            best_d = fallback_d
+        self.prev_d = best_d
+        return best_d, info
+
+
+class ArtDWAPlanner:
+    """Articulation-Aware Dynamic Window Approach (Art-DWA) with coupled 4D tractor-trailer
+    rollout over a 1.5 s receding horizon subject to full-body OBB collision pruning and
+    articulation constraint |gamma| < gamma_safe.
+    """
+    name = "Art-DWA"
+
+    def __init__(self, p, goal):
+        self.p, self.goal = p, np.asarray(goal, float)
+        self.prev_d = 0.0
+
+    def reset(self):
+        self.prev_d = 0.0
+
+    def control(self, state, obstacles, subgoals=None):
+        p = self.p
+        cands = np.linspace(-p.delta_max, p.delta_max, 15)
+        best_d = 0.0
+        best_score = -1e9
+        d_goal0 = float(np.linalg.norm(state[:2] - self.goal))
+        for d in cands:
+            st = state.copy()
+            d_act = self.prev_d
+            min_c = 2.5
+            max_g = 0.0
+            feasible = True
+            for step_i in range(15):
+                d_rate = np.clip(float(d), d_act - p.delta_rate_max * p.dt, d_act + p.delta_rate_max * p.dt)
+                d_act = p.alpha_steer * d_rate + (1.0 - p.alpha_steer) * d_act
+                st = rk4_step(st, p.v, d_act, p.L1, p.L2, p.dt)
+                g = abs(articulation(st))
+                max_g = max(max_g, g)
+                if g >= p.gamma_safe:
+                    feasible = False
+                    break
+                if obstacles and step_i in (2, 5, 8, 11, 14):
+                    c = fast_body_clearance(st, obstacles, p)
+                    min_c = min(min_c, c)
+                    if c <= 0.14:
+                        feasible = False
+                        break
+            if not feasible:
+                continue
+            d_goal1 = float(np.linalg.norm(st[:2] - self.goal))
+            progress = d_goal0 - d_goal1
+            goal_ang = math.atan2(self.goal[1] - st[1], self.goal[0] - st[0])
+            head_align = math.cos(wrap(goal_ang - st[2]))
+            score = (2.5 * progress + 1.0 * head_align + 1.5 * min(min_c, 1.5)
+                     - 0.8 * (max_g / p.gamma_safe) - 0.2 * abs(float(d) - self.prev_d))
+            if score > best_score:
+                best_score = score
+                best_d = float(d)
+        self.prev_d = best_d
+        return best_d, {"tau_jk": 0.0, "tau_tr": 0.0, "subgoal": None}
 
 
 class SCPFPlanner:
