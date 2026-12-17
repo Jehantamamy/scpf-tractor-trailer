@@ -6,10 +6,10 @@
 Official simulation codebase and experimental benchmark suite for:
 
 > **A Gap-Informed Stateful Circular Potential Field with Articulation Invariance for Autonomous Tractor-Trailer Navigation in Constrained Environments**  
-> *Aries Jehan Tamamy, Adha Imam Cahyadi, and Igi Ardiyanto*  
-> Correspondence: `jehantammy@dsn.dinus.ac.id`  
+> *Aries Jehan Tamamy, Igi Ardiyanto, and Adha Imam Cahyadi*  
+> Correspondence: `jehantammy@dsn.dinus.ac.id` / `masimam@jteti.ugm.edu`  
 > Department of Electrical and Information Engineering, Universitas Gadjah Mada, Yogyakarta, Indonesia  
-> Department of Informatics, Universitas Dian Nuswantoro, Semarang, Indonesia  
+> Department of Electrical Engineering, Universitas Dian Nuswantoro, Semarang, Indonesia  
 
 ---
 
